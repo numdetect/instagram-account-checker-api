@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: NumDetect Instagram Account Checker API
-  version: '2026-11-30'
+  version: '2026-12-14'
   contact:
     url: https://numdetect.com/docs/
   description: Official NumDetect contract for instagram, instagram_email.
@@ -67,12 +67,12 @@ paths:
                   format: binary
                 products:
                   type: string
-                  description: Comma-separated product IDs, for example instagram,instagram_email
+                  description: Choose product IDs for one input type per job.
                 input_kind:
                   type: string
                   enum:
-                  - phone
                   - email
+                  - phone
                 column:
                   type: integer
                   minimum: 0
@@ -141,7 +141,7 @@ paths:
   /api/v1/checks:
     post:
       operationId: createCheck
-      summary: Check one phone number or email address in real time
+      summary: Single check for Instagram
       requestBody:
         required: true
         content:
@@ -166,6 +166,11 @@ paths:
                     enum:
                     - instagram
                     - instagram_email
+              oneOf:
+              - required:
+                - email
+              - required:
+                - phone
       responses:
         '200':
           description: Finished check

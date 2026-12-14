@@ -1,6 +1,8 @@
 # Instagram Account Checker API | NumDetect
 
-Check whether a phone number or email address has a Instagram account with the NumDetect API: one input in real time, or a whole list as a bulk job that returns one result file. This is the official NumDetect example repository, with runnable clients in seven languages.
+Instagram registration signals for phone numbers and email addresses. NumDetect API documentation, result fields and billing rules.
+
+Use separate requests for phone numbers and email addresses. Phone lists are grouped by country and product. Email lists have one billing group per product. A billing minimum applies to the charge for a group, even when the file contains fewer rows. Treat `unknown` as unresolved.
 
 - **API documentation:** https://numdetect.com/docs/
 - **API base URL:** `https://api.numdetect.com`
@@ -15,7 +17,7 @@ Check whether a phone number or email address has a Instagram account with the N
 | Instagram | `instagram` | phone number (E.164) | Yes | `registered` | https://numdetect.com/products/instagram/ |
 | Instagram Email | `instagram_email` | email address | Yes | `registered` | https://numdetect.com/products/instagram-email/ |
 
-| Product ID | Bulk minimum per country group |
+| Product ID | Minimum billed per group |
 |---|---|
 | `instagram` | 500 |
 | `instagram_email` | 500 |
@@ -81,7 +83,7 @@ curl --fail-with-body -sS -X POST "https://api.numdetect.com/api/v1/bulk-jobs" \
 
 - `column` picks the 0-based column holding the inputs (default 0); `header=true` skips the first row.
 - `max_cost` (USD micros) refuses the job if it would cost more; nothing is charged then.
-- A submitted job cannot be cancelled. Each country × product group is held at max(valid unique rows, bulk minimum) × the bulk price and charged in full when it completes, unknown rows included; a group that fails or does not finish within 24 hours is refunded. Invalid and duplicate rows, and unsupported countries, are free.
+- A submitted job cannot be cancelled. Each billing group is held at max(valid unique rows, bulk minimum) × the bulk price and charged in full when it completes, unknown rows included; a group that fails or does not finish within 24 hours is refunded. Invalid and duplicate rows, and unsupported countries, are free.
 
 A job takes one input kind, so submit phone and email products in separate jobs.
 
@@ -142,7 +144,7 @@ Every client reads `NUMDETECT_API_KEY` and supports `MODE` = `single`, `bulk`.
 | PHP | [`examples/php`](examples/php) | `php client.php` |
 | Shell / curl | [`examples/shell`](examples/shell) | `./client.sh` |
 
-`examples/numbers.csv` and `examples/emails.csv` hold reserved example inputs that only show the file format. Use your own authorized list.
+`examples/numbers.csv` and `examples/emails.csv` holds reserved example inputs that only show the file format. Use your own authorized list.
 
 ## Official resources and responsible use
 
@@ -156,4 +158,4 @@ A result is an account signal at the time of checking; it does not establish ide
 
 ---
 
-*Last reviewed: 2026-11-30 · Maintained by NumDetect.*
+*Last reviewed: 2026-12-14 · Maintained by NumDetect.*
